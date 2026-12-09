@@ -1,0 +1,34 @@
+{
+  "resumo_executivo": "A análise dos logs de verificação local do sistema IoT (VibraData Pick-and-Place) demonstra que os serviços de API (porta 8000), frontend (porta 5173), broker MQTT (porta 1884) e banco de dados InfluxDB (porta 8086) encontram-se fechados (CLOSED) ou recusando conexões ativamente (WinError 10061). O resumo de auditoria HTTP aponta ausência de mecanismos de limitação de taxa (rate-limit) e a checagem de cabeçalhos de segurança web revelou a ausência de proteções importantes (X-Frame-Options, CSP, HSTS e X-Content-Type-Options) no endpoint HTTP.",
+  "risco_geral": "MEDIO",
+  "score_risco": 5.3,
+  "total_achados": 2,
+  "achados": [
+    {
+      "id": "SEC-01",
+      "ferramenta": "Verificacao HTTP / Scan local",
+      "alvo": "http://127.0.0.1:8000/api/auth/login",
+      "vulnerabilidade": "Ausência de Rate Limiting em Endpoint de Autenticação",
+      "severidade": "MEDIO",
+      "cvss_estimado": 5.3,
+      "risco": "A ausência de controle de taxa (rate-limit) em rotas de autenticação pode facilitar tentativas automatizadas excessivas de força bruta ou enumeração de usuários, embora os testes atuais não tenham obtido sucesso devido ao serviço estar inacessível.",
+      "impacto": "Possibilidade de comprometimento de contas de usuários ou indisponibilidade temporária do serviço de autenticação por exaustão de recursos.",
+      "falso_positivo": false,
+      "justificativa_validacao": "O log indica claramente: 'sem bloqueio por rate-limit (HTTP 429 ausente)' após 21 tentativas de envio de requisições POST.",
+      "recomendacao_correcao": "Implementar mecanismos de limitação de taxa (Rate Limiting) e bloqueio temporário (throttling/lockout) baseados em IP e usuário no endpoint de login."
+    },
+    {
+      "id": "SEC-02",
+      "ferramenta": "Verificacao HTTP / Auditoria MQTT",
+      "alvo": "http://127.0.0.1:8000",
+      "vulnerabilidade": "Ausência de Cabeçalhos de Segurança HTTP",
+      "severidade": "BAIXO",
+      "cvss_estimado": 3.1,
+      "risco": "A falta de cabeçalhos essenciais de segurança no servidor web expõe a aplicação a riscos como Clickjacking, ataques de Injeção de Conteúdo e downgrade de conexões.",
+      "impacto": "Degradação da postura de segurança da interface web e maior suscetibilidade a ataques direcionados ao navegador do usuário.",
+      "falso_positivo": false,
+      "justificativa_validacao": "O log de verificação indica explicitamente a ausência de X-Frame-Options, Content-Security-Policy, Strict-Transport-Security e X-Content-Type-Options.",
+      "recomendacao_correcao": "Configurar o servidor web ou o framework da aplicação para incluir os cabeçalhos de segurança recomendados (X-Frame-Options, CSP, HSTS e X-Content-Type-Options) em todas as respostas HTTP."
+    }
+  ]
+}

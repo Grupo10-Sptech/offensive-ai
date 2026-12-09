@@ -4,28 +4,15 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$containers = @(
-    "offensive-ai-influxdb",
-    "offensive-ai-grafana"
-)
-
 & $env:ComSpec /c "docker info >NUL 2>&1"
 if ($LASTEXITCODE -ne 0) {
     throw "Docker nao esta iniciado. Abra o Docker Desktop e tente novamente."
 }
 
-foreach ($container in $containers) {
-    $status = docker inspect --format "{{.State.Status}}" $container 2>$null
-    if ($LASTEXITCODE -ne 0) {
-        throw "Container '$container' nao encontrado. A configuracao inicial dos servicos precisa ser feita primeiro."
-    }
-
-    if ($status -ne "running") {
-        docker start $container
-        if ($LASTEXITCODE -ne 0) {
-            throw "Nao foi possivel iniciar o container '$container'."
-        }
-    }
+$composeFile = Join-Path $PSScriptRoot "compose.yml"
+docker compose -f $composeFile up -d
+if ($LASTEXITCODE -ne 0) {
+    throw "Nao foi possivel iniciar os containers InfluxDB e Grafana."
 }
 
 function Wait-ForHttpStatus {

@@ -1,0 +1,27 @@
+# Hydra-style HTTP POST Login Audit - 2026-12-09 23:13:00 UTC
+Target: http://127.0.0.1:8000/api/auth/login
+Users tested: 3 | Wordlist size: 7
+------------------------------------------------------------
+[ERR] marcos@vibradata.com:123456 -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] marcos@vibradata.com:admin -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] marcos@vibradata.com:password -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] marcos@vibradata.com:vibradata -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] marcos@vibradata.com:marcos123 -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] marcos@vibradata.com:matheus123 -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] marcos@vibradata.com:cintia123 -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] matheus@vibradata.com:123456 -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] matheus@vibradata.com:admin -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] matheus@vibradata.com:password -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] matheus@vibradata.com:vibradata -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] matheus@vibradata.com:marcos123 -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] matheus@vibradata.com:matheus123 -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] matheus@vibradata.com:cintia123 -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] cintia@vibradata.com:123456 -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] cintia@vibradata.com:admin -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] cintia@vibradata.com:password -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] cintia@vibradata.com:vibradata -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] cintia@vibradata.com:marcos123 -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] cintia@vibradata.com:matheus123 -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+[ERR] cintia@vibradata.com:cintia123 -> <urlopen error [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente>
+------------------------------------------------------------
+Resumo: 21 tentativas executadas, 0 credenciais validas encontradas, sem bloqueio por rate-limit (HTTP 429 ausente).

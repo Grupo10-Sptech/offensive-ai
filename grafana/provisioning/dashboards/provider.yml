@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: SecOps-Offensive-AI
+    orgId: 1
+    folder: SecOps
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards

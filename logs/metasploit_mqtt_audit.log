@@ -1,0 +1,4 @@
+# Metasploit-style MQTT Anonymous Access Audit - 2026-12-09 23:13:43 UTC
+Target: 127.0.0.1:1884 (Mosquitto Broker)
+------------------------------------------------------------
+[ERR] Falha ao testar MQTT: [WinError 10061] Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente

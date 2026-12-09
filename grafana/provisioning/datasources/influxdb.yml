@@ -1,0 +1,14 @@
+apiVersion: 1
+datasources:
+  - name: InfluxDB-VibraData
+    uid: P36D02EC9CE74C275
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    isDefault: true
+    jsonData:
+      version: Flux
+      organization: projeto-iot
+      defaultBucket: sensores
+    secureJsonData:
+      token: pick-and-place-local-dev-token

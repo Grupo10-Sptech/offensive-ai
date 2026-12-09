@@ -1,0 +1,13 @@
+# Nmap-style Local Service Scan - 2026-12-09 23:12:50 UTC
+Target: 127.0.0.1 (VibraData Pick-and-Place Local Stack)
+------------------------------------------------------------
+8000/tcp	CLOSED	Backend API Python (HTTP)
+5173/tcp	CLOSED	Frontend Vite (HTTP)
+1884/tcp	CLOSED	Mosquitto MQTT Broker
+8086/tcp	CLOSED	InfluxDB 2.7 API
+
+[HTTP Security Headers Check - http://127.0.0.1:8000]
+  X-Frame-Options: AUSENTE
+  Content-Security-Policy: AUSENTE
+  Strict-Transport-Security: AUSENTE
+  X-Content-Type-Options: AUSENTE

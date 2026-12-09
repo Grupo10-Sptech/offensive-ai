@@ -1,0 +1,90 @@
+{
+  "title": "Painel SecOps - Offensive AI (Gemini)",
+  "uid": "vibradata-secops-gemini",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "gauge",
+      "title": "Score de Risco Geral (Gemini)",
+      "datasource": { "type": "influxdb", "uid": "P36D02EC9CE74C275" },
+      "gridPos": { "h": 7, "w": 6, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "min": 0,
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 4 },
+              { "color": "orange", "value": 7 },
+              { "color": "red", "value": 8.5 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"sensores\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"secops_gemini_summary\" and r._field == \"score_risco\")\n  |> last()"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Total de Achados",
+      "datasource": { "type": "influxdb", "uid": "P36D02EC9CE74C275" },
+      "gridPos": { "h": 7, "w": 6, "x": 6, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"sensores\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"secops_gemini_summary\" and r._field == \"total_achados\")\n  |> last()"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "barchart",
+      "title": "Achados por Severidade",
+      "datasource": { "type": "influxdb", "uid": "P36D02EC9CE74C275" },
+      "gridPos": { "h": 7, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"sensores\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"secops_gemini_summary\" and (r._field == \"criticos\" or r._field == \"altos\" or r._field == \"medios\" or r._field == \"baixos\"))\n  |> last()"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "barchart",
+      "title": "CVSS Estimado por Ferramenta / Alvo",
+      "datasource": { "type": "influxdb", "uid": "P36D02EC9CE74C275" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 7 },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"sensores\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"secops_gemini_findings\" and r._field == \"cvss\")\n  |> last()"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Insights e Recomendacoes de Correcao (Gemini)",
+      "datasource": { "type": "influxdb", "uid": "P36D02EC9CE74C275" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 7 },
+      "targets": [
+        {
+          "refId": "A",
+          "query": "from(bucket: \"sensores\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"secops_gemini_findings\")\n  |> pivot(rowKey: [\"_time\", \"id\", \"ferramenta\", \"severidade\", \"alvo\"], columnKey: [\"_field\"], valueColumn: \"_value\")"
+        }
+      ]
+    }
+  ]
+}

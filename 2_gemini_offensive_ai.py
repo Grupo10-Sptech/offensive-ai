@@ -133,8 +133,9 @@ Retorne EXCLUSIVAMENTE um JSON valido com esta estrutura:
 LOGS DE VERIFICACAO (emails e credenciais ocultados):
 {safe_logs_text}
 """
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
     resp = client.models.generate_content(
-        model="gemini-4-hydrogen",
+        model=model,
         contents=prompt,
         config=types.GenerateContentConfig(response_mime_type="application/json"),
     )
